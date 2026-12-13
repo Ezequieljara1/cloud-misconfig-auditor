@@ -1,0 +1,6 @@
+[
+  {"name": "kv-legacy-01", "properties": {"enableSoftDelete": false, "enablePurgeProtection": false,
+   "enableRbacAuthorization": false, "networkAcls": {"defaultAction": "Allow"}}},
+  {"name": "kv-secure-01", "properties": {"enableSoftDelete": true, "enablePurgeProtection": true,
+   "enableRbacAuthorization": true, "networkAcls": {"defaultAction": "Deny"}}}
+]

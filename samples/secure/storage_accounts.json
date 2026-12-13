@@ -1,0 +1,5 @@
+[
+  {"name": "stlzsecure01", "allowBlobPublicAccess": false, "enableHttpsTrafficOnly": true,
+   "minimumTlsVersion": "TLS1_2", "allowSharedKeyAccess": false,
+   "networkRuleSet": {"defaultAction": "Deny"}}
+]

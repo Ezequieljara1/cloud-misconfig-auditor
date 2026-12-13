@@ -1,0 +1,20 @@
+[
+  {
+    "name": "nsg-lz-snet-web",
+    "securityRules": [
+      {"name": "Allow-HTTPS-Inbound", "direction": "Inbound", "access": "Allow", "priority": 100, "protocol": "Tcp",
+       "sourceAddressPrefix": "Internet", "destinationPortRange": "443"},
+      {"name": "Deny-All-Inbound", "direction": "Inbound", "access": "Deny", "priority": 4096, "protocol": "*",
+       "sourceAddressPrefix": "*", "destinationPortRange": "*"}
+    ]
+  },
+  {
+    "name": "nsg-lz-snet-mgmt",
+    "securityRules": [
+      {"name": "Allow-SSH-From-Admin", "direction": "Inbound", "access": "Allow", "priority": 100, "protocol": "Tcp",
+       "sourceAddressPrefix": "203.0.113.10/32", "destinationPortRange": "22"},
+      {"name": "Deny-All-Inbound", "direction": "Inbound", "access": "Deny", "priority": 4096, "protocol": "*",
+       "sourceAddressPrefix": "*", "destinationPortRange": "*"}
+    ]
+  }
+]

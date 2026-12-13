@@ -1,0 +1,4 @@
+[
+  {"name": "kv-lz-secure", "properties": {"enableSoftDelete": true, "enablePurgeProtection": true,
+   "enableRbacAuthorization": true, "networkAcls": {"defaultAction": "Deny"}}}
+]

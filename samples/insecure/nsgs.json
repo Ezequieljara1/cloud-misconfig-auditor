@@ -1,0 +1,26 @@
+[
+  {
+    "name": "nsg-web-legacy",
+    "securityRules": [
+      {"name": "Allow-RDP-Any", "direction": "Inbound", "access": "Allow", "priority": 100, "protocol": "Tcp",
+       "sourceAddressPrefix": "*", "destinationPortRange": "3389"},
+      {"name": "Allow-SSH-Internet", "direction": "Inbound", "access": "Allow", "priority": 110, "protocol": "Tcp",
+       "sourceAddressPrefix": "Internet", "destinationPortRange": "22"},
+      {"name": "Allow-SQL-Open", "direction": "Inbound", "access": "Allow", "priority": 120, "protocol": "Tcp",
+       "sourceAddressPrefix": "0.0.0.0/0", "destinationPortRange": "1433"},
+      {"name": "Allow-Everything", "direction": "Inbound", "access": "Allow", "priority": 130, "protocol": "*",
+       "sourceAddressPrefix": "*", "destinationPortRange": "*"},
+      {"name": "Allow-HTTPS", "direction": "Inbound", "access": "Allow", "priority": 140, "protocol": "Tcp",
+       "sourceAddressPrefix": "Internet", "destinationPortRange": "443"}
+    ]
+  },
+  {
+    "name": "nsg-app-ok",
+    "securityRules": [
+      {"name": "Allow-App-From-Web", "direction": "Inbound", "access": "Allow", "priority": 100, "protocol": "Tcp",
+       "sourceAddressPrefix": "10.0.1.0/24", "destinationPortRange": "8080"},
+      {"name": "Deny-All-Inbound", "direction": "Inbound", "access": "Deny", "priority": 4096, "protocol": "*",
+       "sourceAddressPrefix": "*", "destinationPortRange": "*"}
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "value": [
+    {"userPrincipalName": "admin.global@contoso.example", "isAdmin": true, "isMfaRegistered": false},
+    {"userPrincipalName": "ana.perez@contoso.example", "isAdmin": false, "isMfaRegistered": false},
+    {"userPrincipalName": "luis.rojas@contoso.example", "isAdmin": false, "isMfaRegistered": true},
+    {"userPrincipalName": "admin.red@contoso.example", "isAdmin": true, "isMfaRegistered": true}
+  ]
+}

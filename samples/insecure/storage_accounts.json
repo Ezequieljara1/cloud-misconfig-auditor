@@ -1,0 +1,8 @@
+[
+  {"name": "stlegacydata01", "allowBlobPublicAccess": true, "enableHttpsTrafficOnly": false,
+   "minimumTlsVersion": "TLS1_0", "allowSharedKeyAccess": true,
+   "networkRuleSet": {"defaultAction": "Allow"}},
+  {"name": "stsecurelogs01", "allowBlobPublicAccess": false, "enableHttpsTrafficOnly": true,
+   "minimumTlsVersion": "TLS1_2", "allowSharedKeyAccess": false,
+   "networkRuleSet": {"defaultAction": "Deny"}}
+]

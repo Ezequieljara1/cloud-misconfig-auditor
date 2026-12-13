@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Exportaciones reales de tu nube (pueden contener datos sensibles)
+export/
+exports/
+reports/
+*.local.json
+
+# Secretos
+.env
+.env*
+*.pem
+*.key
+
+.vscode/
+
+reports-*/
+reportsclear/

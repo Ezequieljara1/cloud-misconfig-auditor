@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Instalar
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . -r requirements-dev.txt
+      - name: Pruebas
+        run: pytest -q
+      - name: Auditar muestra segura (debe pasar sin hallazgos)
+        run: python -m cloud_auditor -i samples/secure -o reports --fail-on low
+      - name: Auditar muestra insegura (genera reporte de ejemplo)
+        run: python -m cloud_auditor -i samples/insecure -o reports-demo
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: reporte-demo
+          path: reports-demo/
